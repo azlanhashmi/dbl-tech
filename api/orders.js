@@ -26,7 +26,7 @@ module.exports = (req, res) => {
   const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
   const shipping = subtotal >= 10000 ? 0 : 250;
   const total = subtotal + shipping;
-  const orderId = "LTR-" + Math.floor(100000 + Math.random() * 900000);
+  const orderId = "DBL-" + Math.floor(100000 + Math.random() * 900000);
 
   // Logs the full order to your Vercel Dashboard -> Logs tab
   console.log("NEW ORDER RECEIVED:", JSON.stringify({

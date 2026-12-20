@@ -1,7 +1,7 @@
 {
-  "name": "leathered-store",
+  "name": "dbl-tech",
   "version": "1.0.0",
-  "description": "Leathered - Luxury Leather Wallets Store",
+  "description": "DBL Tech - Next-Gen Hardware & Accessories Store",
   "scripts": {
     "start": "node server.js"
   },

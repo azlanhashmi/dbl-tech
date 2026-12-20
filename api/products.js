@@ -1,437 +1,84 @@
+const express = require('express');
+const router = express.Router();
+
 const products = [
-  // BIFOLD WALLETS (6)
   {
     id: 1,
-    name: "The Heritage Chestnut Bifold",
-    category: "Bifold",
-    price: 4800,
+    name: 'DBL Ultrabook Pro 14',
+    category: 'Laptops',
+    price: 245000,
     rating: 4.9,
-    reviewsCount: 42,
-    leather: "Full-Grain Chestnut Cowhide",
-    slots: "8 Card Slots, 2 Cash Compartments",
-    dimensions: "11.2 × 9.0 cm",
-    description: "Hand-stitched with waxed linen thread, developing a rich personal patina over years of daily carry.",
-    image: "https://sleekey.co/cdn/shop/files/21.png?v=1752680937&width=713",
-    badge: "Bestseller"
+    description: '14-inch QHD+ display, 16GB RAM, 1TB NVMe SSD, aluminum chassis.',
+    image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600'
   },
   {
     id: 2,
-    name: "Artisan Saddle Cognac",
-    category: "Bifold",
-    price: 5500,
+    name: 'DBL Creator Workstation 16',
+    category: 'Laptops',
+    price: 385000,
     rating: 4.8,
-    reviewsCount: 31,
-    leather: "Vegetable-Tanned Cognac Leather",
-    slots: "6 Card Slots, Hidden Receipt Pocket",
-    dimensions: "11.5 × 9.2 cm",
-    description: "Cut from thick saddle-grade hides and hand-burnished along every edge for a glassy finish.",
-    image: "https://cdn.shopify.com/s/files/1/0079/3247/7507/files/Classic-Bifold-2_0-Wallet-Saddle-Tan-with-Cream-Thread_b1de90fd.jpg?v=1770747973",
-    badge: "Handcrafted"
+    description: 'Designed for heavy rendering, video editing, and coding.',
+    image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600'
   },
   {
     id: 3,
-    name: "Sovereign Espresso Bifold",
-    category: "Bifold",
-    price: 5200,
+    name: 'DBL Apex 75 Mechanical Keyboard',
+    category: 'Keyboards',
+    price: 18500,
     rating: 4.9,
-    reviewsCount: 27,
-    leather: "Dark Espresso Pull-Up Leather",
-    slots: "8 Card Slots, Full-Length Billfold",
-    dimensions: "11.0 × 8.8 cm",
-    description: "Deep roasted espresso tones with subtle contrast stitching and reinforced spine.",
-    image: "https://www.lthrpk.com/cdn/shop/files/4_0b43f46d-33f6-4d83-9de5-d47026d7ef5e.jpg?v=1785005998&width=1000",
-    badge: "Trending"
+    description: 'Hot-swappable gasket-mount keyboard with tri-mode wireless and RGB.',
+    image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600'
   },
   {
     id: 4,
-    name: "Obsidian Matte Bifold",
-    category: "Bifold",
-    price: 5400,
+    name: 'DBL Tactile 65 Compact',
+    category: 'Keyboards',
+    price: 14500,
     rating: 4.7,
-    reviewsCount: 19,
-    leather: "Charcoal-Dyed Top-Grain Leather",
-    slots: "6 RFID-Shielded Slots, Dual Note Pocket",
-    dimensions: "10.8 × 8.5 cm",
-    description: "Stealthy matte black leather paired with built-in RFID shielding for modern security.",
-    image: "https://herdon.pk/cdn/shop/files/IMG_3330.webp?v=1790110206&width=416",
-    badge: "RFID Safe"
+    description: 'Portable 65% wireless mechanical keyboard with PBT keycaps.',
+    image: 'https://images.unsplash.com/photo-1595225476474-87563907a212?w=600'
   },
   {
     id: 5,
-    name: "Khyber Bridle Classic",
-    category: "Bifold",
-    price: 6100,
-    rating: 5.0,
-    reviewsCount: 14,
-    leather: "Waxed Bridle Cowhide",
-    slots: "10 Card Slots, ID Window",
-    dimensions: "11.6 × 9.4 cm",
-    description: "Heavyweight bridle leather infused with natural tallow and beeswax for weather resistance.",
-    image: "https://sagebrown.co.uk/cdn/shop/files/sagebrown-brown-men-s-classic-bridle-leather-billfold-wallet-brown-33203806863533.jpg?v=1717491239",
-    badge: "Luxury"
+    name: 'DBL AirLite Wireless Mouse',
+    category: 'Mice',
+    price: 9800,
+    rating: 4.8,
+    description: 'Ultra-lightweight 52g ergonomic mouse with 26K DPI sensor.',
+    image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=600'
   },
   {
     id: 6,
-    name: "Monarch Two-Tone Bifold",
-    category: "Bifold",
-    price: 5800,
-    rating: 4.8,
-    reviewsCount: 22,
-    leather: "Saddle Tan & Walnut Interior",
-    slots: "8 Card Slots, Twin Cash Dividers",
-    dimensions: "11.2 × 9.0 cm",
-    description: "A striking two-tone interior contrasts warm tan hide against deep walnut pockets.",
-    image: "https://kingsroyalarmy.com/wp-content/uploads/2026/06/IMG_2162-1-scaled.webp",
-    badge: "New"
+    name: 'DBL Sonic ANC Headset',
+    category: 'Audio',
+    price: 14900,
+    rating: 4.7,
+    description: 'Active noise cancelling wireless headphones with 40-hour battery.',
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600'
   },
-
-  // SLIM WALLETS (6)
   {
     id: 7,
-    name: "Executive Slim Carry",
-    category: "Slim",
-    price: 4200,
+    name: 'DBL UltraWide 34" Monitor',
+    category: 'Monitors',
+    price: 112000,
     rating: 4.9,
-    reviewsCount: 38,
-    leather: "Supple Espresso Calfskin",
-    slots: "5 Quick-Access Slots, Center Note Sleeve",
-    dimensions: "10.2 × 7.6 cm",
-    description: "Engineered to disappear in a tailored trouser or suit pocket without bulk.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfUXj_ts4FTR7DNeLUEVCGEska-rF4TPtajwVfQdEkp5Yx1rw_RPpU9NgW&s=10",
-    badge: "Slim Fit"
-  },
-  {
-    id: 8,
-    name: "Noir Front-Pocket Slim",
-    category: "Slim",
-    price: 4400,
-    rating: 4.8,
-    reviewsCount: 25,
-    leather: "Pebbled Midnight Leather",
-    slots: "4 Card Slots, Folded Cash Pocket",
-    dimensions: "9.8 × 7.4 cm",
-    description: "Ultra-thin silhouette crafted from scratch-resistant pebbled grain leather.",
-    image: "https://nineleather.co/cdn/shop/files/brown-full-grain-compact-card-wallet.jpg?v=1762910452&width=1946",
-    badge: "Minimal"
-  },
-  {
-    id: 9,
-    name: "Amber Pull-Tab Slim",
-    category: "Slim",
-    price: 4600,
-    rating: 4.7,
-    reviewsCount: 16,
-    leather: "Burnished Amber Hide",
-    slots: "6 Cards + Quick-Pull Ribbon",
-    dimensions: "10.0 × 7.5 cm",
-    description: "Features a woven satin pull-tab that ejects your most-used cards in one smooth motion.",
-    image: "https://www.bosca.com/cdn/shop/files/63-58_hash_escaped_5.jpg?v=1737673808",
-    badge: "Trending"
-  },
-  {
-    id: 10,
-    name: "Vellore Money-Clip Wallet",
-    category: "Slim",
-    price: 4900,
-    rating: 4.9,
-    reviewsCount: 29,
-    leather: "Mahogany Full-Grain Leather",
-    slots: "6 Card Slots, Brushed Brass Clip",
-    dimensions: "10.5 × 7.8 cm",
-    description: "Combines a sleek leather exterior with an integrated brushed-brass spring money clip.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI1jAcZ_gFUXfEQFM2drIQDhIIPU1GLciKVRQPI8NrTo6TBY11_4f67yQ&s=10",
-    badge: "Bestseller"
-  },
-  {
-    id: 11,
-    name: "Avenue Magnetic Slim",
-    category: "Slim",
-    price: 4700,
-    rating: 4.6,
-    reviewsCount: 12,
-    leather: "Oiled Chestnut Hide",
-    slots: "5 Card Slots, Magnetic Closure",
-    dimensions: "10.1 × 7.5 cm",
-    description: "Concealed micro-magnets snap the wallet shut cleanly while keeping your profile razor-thin.",
-    image: "https://myroik.com/cdn/shop/files/ROIK_XL_grey_01.webp?v=1699878442",
-    badge: "New"
-  },
-  {
-    id: 12,
-    name: "Atelier Micro-Fold",
-    category: "Slim",
-    price: 3900,
-    rating: 4.8,
-    reviewsCount: 21,
-    leather: "Raw-Edge Saddle Leather",
-    slots: "4 Card Slots, Center Cash Fold",
-    dimensions: "9.5 × 7.0 cm",
-    description: "Origami-inspired single-piece leather fold with minimal stitching for maximum durability.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOW58SKN1bD9IvxF6RJM33jpYfEaxw4-L0reWNuYa7hol4j2203EA12bJN&s=10",
-    badge: "Value"
-  },
-
-  // CARDHOLDERS (6)
-  {
-    id: 13,
-    name: "Apex Thumb-Slide Cardholder",
-    category: "Cardholders",
-    price: 3200,
-    rating: 4.9,
-    reviewsCount: 47,
-    leather: "Cognac Vegetable-Tanned",
-    slots: "4 Cards + Thumb-Push Window",
-    dimensions: "9.8 × 6.8 cm",
-    description: "Precision-cut thumb notch lets you slide out your primary card effortlessly.",
-    image: "https://aodour.pk/cdn/shop/files/O1CN012tVzsb2GvK95EncRy__2217172469077-0-cib.jpg?v=1786083571&width=975",
-    badge: "Bestseller"
-  },
-  {
-    id: 14,
-    name: "Onyx MagSafe Card Sleeve",
-    category: "Cardholders",
-    price: 3600,
-    rating: 4.8,
-    reviewsCount: 33,
-    leather: "Matte Black Calfskin",
-    slots: "3 Cards, Magnetic Phone Snap",
-    dimensions: "9.5 × 6.4 cm",
-    description: "Snaps securely onto MagSafe-compatible phones or carries solo in your pocket.",
-    image: "https://static.royce.us/uploads/2025/10/RoyceR511_BLK_5_3805wcf-750x750.jpg",
-    badge: "Tech"
-  },
-  {
-    id: 15,
-    name: "Saddler 5-Pocket Sleeve",
-    category: "Cardholders",
-    price: 3400,
-    rating: 4.7,
-    reviewsCount: 18,
-    leather: "Tobacco Pull-Up Leather",
-    slots: "5 Individual Card Slots",
-    dimensions: "10.0 × 7.2 cm",
-    description: "Two slots on each side plus a lined center pocket for folded banknotes.",
-    image: "https://www.popovleather.com/cdn/shop/files/leather-5-card-wallet-popov-leather-1174379443.jpg?v=1750466630&width=1600",
-    badge: "Classic"
-  },
-  {
-    id: 16,
-    name: "Heritage Zip Card Pouch",
-    category: "Cardholders",
-    price: 3950,
-    rating: 4.9,
-    reviewsCount: 24,
-    leather: "Distressed Umber Hide",
-    slots: "4 Exterior Slots + YKK Brass Zip",
-    dimensions: "11.0 × 8.0 cm",
-    description: "Compact zippered coin and card pouch finished with solid antique brass hardware.",
-    image: "https://static-01.daraz.pk/p/e37ff726ab45c3ca11f33d7386ac21d4.jpg",
-    badge: "Trending"
-  },
-  {
-    id: 17,
-    name: "Palais Accordion Card Case",
-    category: "Cardholders",
-    price: 4100,
-    rating: 4.8,
-    reviewsCount: 15,
-    leather: "Smooth Walnut Cowhide",
-    slots: "8 Accordion-Style Slots",
-    dimensions: "10.5 × 7.5 cm",
-    description: "Fans out cleanly with a snap-button strap—ideal for business cards and daily cards.",
-    image: "https://m.media-amazon.com/images/I/716Ch3tXHaL._AC_UY1000_.jpg",
-    badge: "Executive"
-  },
-  {
-    id: 18,
-    name: "Studio Stitch Card Wallet",
-    category: "Cardholders",
-    price: 2950,
-    rating: 4.7,
-    reviewsCount: 28,
-    leather: "Sienna Saddle Leather",
-    slots: "3 Quick Slots + Center Sleeve",
-    dimensions: "9.6 × 6.8 cm",
-    description: "Clean architectural lines with heavy cream saddle-stitching for a bold contrast.",
-    image: "https://baffa.pk/wp-content/uploads/2024/04/cardholdersmart.jpg",
-    badge: "Starter"
-  },
-
-  // TRAVEL FOLIOS (6)
-  {
-    id: 19,
-    name: "Nomad Passport Organizer",
-    category: "Travel",
-    price: 6400,
-    rating: 5.0,
-    reviewsCount: 36,
-    leather: "Distressed Umber Buffalo Hide",
-    slots: "10 Card Slots, Passport & Boarding Pass Sleeve",
-    dimensions: "14.0 × 10.2 cm",
-    description: "Built for long-haul journeys—keeps your passport, currency notes, and cards organized in one folio.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBDU6AvOsAblJH305yWVfYqLQph9ejnRcuy77AHWIcGg&s=10",
-    badge: "Limited"
-  },
-  {
-    id: 20,
-    name: "Voyager Dual-Passport Cover",
-    category: "Travel",
-    price: 6900,
-    rating: 4.9,
-    reviewsCount: 19,
-    leather: "Chestnut Full-Grain Cowhide",
-    slots: "2 Passport Sleeves, 6 Cards, SIM Pin Slot",
-    dimensions: "14.5 × 10.6 cm",
-    description: "Designed for frequent flyers—includes dedicated SIM card and ejector pin pockets.",
-    image: "https://static-01.daraz.pk/p/b24bac7c3eb6b9af17f3d0f2c1d05dce.jpg",
-    badge: "Pro Travel"
-  },
-  {
-    id: 21,
-    name: "Continental Long Clutch",
-    category: "Travel",
-    price: 7200,
-    rating: 4.8,
-    reviewsCount: 23,
-    leather: "Espresso Bridle Leather",
-    slots: "12 Card Slots, Zippered Coin Divider",
-    dimensions: "19.0 × 9.8 cm",
-    description: "Full-length coat wallet that keeps crisp banknotes flat without folding.",
-    image: "https://trader.com.pk/wp-content/uploads/2026/07/1990-147-748998-product-1.webp",
-    badge: "Luxury"
-  },
-  {
-    id: 22,
-    name: "Expedition Zip Travel Folio",
-    category: "Travel",
-    price: 7800,
-    rating: 4.9,
-    reviewsCount: 17,
-    leather: "Oiled Saddle Hide",
-    slots: "Passport, Pen Loop, 8 Cards, Boarding Pass",
-    dimensions: "15.2 × 11.0 cm",
-    description: "All-around brass zipper secures your travel documents, pen, and foreign currency.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbpjLNiYWGI8d7PYvzmXIKycNwZVUeE95VCeL0pvIOwg&s",
-    badge: "Zip Secure"
-  },
-  {
-    id: 23,
-    name: "Ambassador Checkbook Cover",
-    category: "Travel",
-    price: 6200,
-    rating: 4.7,
-    reviewsCount: 11,
-    leather: "Dark Walnut Cowhide",
-    slots: "Checkbook Sleeve, 6 Cards, Pen Holder",
-    dimensions: "17.5 × 9.2 cm",
-    description: "Executive checkbook and document wallet tailored for business meetings and travel.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSthGNQxV26cE6yHKFkAB_4v0lwHzGdRJXqL6f3ykA3tx9DIsXmQXb3skC0&s=10",
-    badge: "Executive"
-  },
-  {
-    id: 24,
-    name: "Jetsetter RFID Passport Sleeve",
-    category: "Travel",
-    price: 5600,
-    rating: 4.8,
-    reviewsCount: 20,
-    leather: "Midnight Black Top-Grain",
-    slots: "1 Passport, 4 Cards, Ticket Slot",
-    dimensions: "13.8 × 9.8 cm",
-    description: "Slim RFID-blocking passport cover that slips easily into a jacket breast pocket.",
-    image: "https://slnt.com/cdn/shop/files/Black-Passport-RFID-blocking-Wallet_1200x.png?v=1766091936",
-    badge: "RFID Safe"
-  },
-
-  // LEATHER KEYCHAINS & LOOPS (6)
-  {
-    id: 25,
-    name: "AirTag Saddle Leather Fob",
-    category: "Keychains",
-    price: 2200,
-    rating: 4.9,
-    reviewsCount: 52,
-    leather: "Cognac Full-Grain Cowhide",
-    slots: "Fits Apple AirTag + Brass Snap",
-    dimensions: "8.5 × 4.2 cm",
-    description: "Protect your AirTag in hand-stitched cognac leather with a solid brass key ring.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4QYL9fK-63xL-KlpojJhnBJefn2bwKsPRvVkwrWHvD0lKKygGEEAYpUw&s=10",
-    badge: "Bestseller"
-  },
-  {
-    id: 26,
-    name: "Ocult Matte Key Organizer",
-    category: "Keychains",
-    price: 2800,
-    rating: 4.8,
-    reviewsCount: 34,
-    leather: "Obsidian Bridle Leather",
-    slots: "Holds 2–7 Silent Keys",
-    dimensions: "8.8 × 2.4 cm",
-    description: "Stops noisy key jingle and pocket scratches by wrapping your keys in a sleek leather spine.",
-    image: "https://mcachicagostore.org/cdn/shop/files/OrbitkeyKeyOrganiser-MatteLeather-Forest-1.webp?v=1777489864&width=1024",
-    badge: "Trending"
-  },
-  {
-    id: 27,
-    name: "Heritage Brass Belt Key Loop",
-    category: "Keychains",
-    price: 2400,
-    rating: 4.9,
-    reviewsCount: 26,
-    leather: "Chestnut Saddle Strap",
-    slots: "Quick-Release Brass Carabiner",
-    dimensions: "11.0 × 2.5 cm",
-    description: "Clips effortlessly to belt loops or bags with a heavy-duty cast brass snap hook.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-3rXMvRadAOu1m726vmunvO6aYJVmMr4Wsl9HndmeVG0TBEMVow7G4DwO&s=10",
-    badge: "Handcrafted"
-  },
-  {
-    id: 28,
-    name: "Braided Wristlet Key Lanyard",
-    category: "Keychains",
-    price: 2500,
-    rating: 4.7,
-    reviewsCount: 15,
-    leather: "4-Ply Hand-Braided Cowhide",
-    slots: "Wrist Loop + Split Ring",
-    dimensions: "16.0 × 2.0 cm",
-    description: "Hand-plaited leather wristlet so you can carry car and house keys hands-free.",
-    image: "https://m.media-amazon.com/images/I/71XThCHnFRL.jpg",
-    badge: "Artisan"
-  },
-  {
-    id: 29,
-    name: "Car-Fob Protective Leather Case",
-    category: "Keychains",
-    price: 2950,
-    rating: 4.8,
-    reviewsCount: 21,
-    leather: "Espresso Waxed Leather",
-    slots: "Universal Car Key Fob + D-Ring",
-    dimensions: "9.0 × 5.0 cm",
-    description: "Molded leather pouch with antique brass D-ring that shields your car smart key.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScQBne9HSY0Pq2SnpXRNGGXtD3NVsLs_pYQW4nHAVvxWJsx8tj-k3uet0&s=10",
-    badge: "New"
-  },
-  {
-    id: 30,
-    name: "Monogram Tag & Brass Keyring",
-    category: "Keychains",
-    price: 1950,
-    rating: 4.9,
-    reviewsCount: 39,
-    leather: "Vegetable-Tanned Tan Tag",
-    slots: "Twin Brass Split Rings",
-    dimensions: "9.5 × 3.0 cm",
-    description: "Minimalist luggage-tag style keychain that ages into a warm honey patina.",
-    image: "https://claytonandcrume.com/cdn/shop/files/DublinNameplateKeyFob_hero_E1.jpg?v=1699632765&width=1400",
-    badge: "Gift Pick"
+    description: '34-inch curved WQHD IPS display with USB-C hub and 144Hz refresh rate.',
+    image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600'
   }
 ];
 
-module.exports = (req, res) => {
-  res.setHeader("Content-Type", "application/json");
-  res.statusCode = 200;
-  res.end(JSON.stringify({ products }));
-};
+router.get('/', (req, res) => {
+  const { category } = req.query;
+  if (category && category !== 'All') {
+    return res.json(products.filter(p => p.category.toLowerCase() === category.toLowerCase()));
+  }
+  res.json(products);
+});
+
+router.get('/:id', (req, res) => {
+  const item = products.find(p => p.id === parseInt(req.params.id, 10));
+  if (!item) return res.status(404).json({ error: 'Product not found' });
+  res.json(item);
+});
+
+module.exports = router;

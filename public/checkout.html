@@ -1,63 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checkout — LEATHERED</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBL Tech | Cart &amp; Checkout</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">LEATHERED</a>
-      <nav class="nav-links">
-        <a href="collection.html?cat=All">&larr; Back to Shop</a>
-      </nav>
-      <button id="open-cart-btn" class="cart-btn">Bag (<span id="cart-count">0</span>)</button>
-    </div>
+  <header>
+    <a href="index.html" class="logo"><img src="logo.png" alt="DBL Tech Logo"></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="laptops.html">Laptops</a>
+      <a href="accessories.html">Accessories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html" class="active">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
   </header>
 
-  <section class="section">
-    <div class="container">
-      <div id="checkout-main" class="checkout-grid">
-        <div class="panel-card">
-          <span class="eyebrow">Shipping Details</span>
-          <h1 style="font-size:2.2rem;">Complete Your Order</h1>
-          <form id="checkout-page-form" class="checkout-form">
-            <input type="text" id="cust-name" placeholder="Full Name" required />
-            <input type="email" id="cust-email" placeholder="Email Address" required />
-            <input type="tel" id="cust-phone" placeholder="Phone (e.g. 0300-1234567)" required />
-            <input type="text" id="cust-address" placeholder="Street Address" required />
-            <input type="text" id="cust-city" placeholder="City (e.g. Abbottabad, Lahore)" required />
-            <select id="cust-payment">
-              <option value="Cash on Delivery">Cash on Delivery</option>
-              <option value="Bank Transfer">Bank Transfer</option>
-            </select>
-            <p id="checkout-error" class="error-text"></p>
-            <button type="submit" class="btn btn-primary full-width">Place Order</button>
-          </form>
-        </div>
+  <main>
+    <h1 class="section-title">Your Cart &amp; Checkout</h1>
 
-        <div class="panel-card">
-          <span class="eyebrow">Order Summary</span>
-          <h2 style="margin-bottom:1rem;">Your Bag</h2>
-          <div id="checkout-summary-items"></div>
-          <ul class="spec-list">
-            <li><span>Subtotal</span><strong id="checkout-subtotal">PKR 0</strong></li>
-            <li><span>Shipping</span><strong id="checkout-shipping">PKR 0</strong></li>
-            <li><span>Total</span><strong id="checkout-total" style="color:var(--gold);">PKR 0</strong></li>
-          </ul>
-        </div>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; align-items: start;">
+      <!-- Cart Summary -->
+      <div class="card">
+        <h3 style="margin-bottom: 1rem;">Order Summary</h3>
+        <div id="cart-items" style="margin-bottom: 1rem;"></div>
+        <hr style="border-color: #1f2937; margin: 1rem 0;">
+        <p style="display:flex; justify-content:space-between;">
+          <span>Subtotal:</span>
+          <strong id="subtotal">PKR 0</strong>
+        </p>
+        <p style="display:flex; justify-content:space-between; color:#94a3b8;">
+          <span>Shipping:</span>
+          <span id="shipping">PKR 0</span>
+        </p>
+        <p style="display:flex; justify-content:space-between; font-size:1.2rem; margin-top:0.5rem;">
+          <span>Total:</span>
+          <strong style="color:#38bdf8;" id="total">PKR 0</strong>
+        </p>
+        <button class="btn" style="margin-top:1rem; background:#334155; color:#fff;" onclick="clearCart()">Clear Cart</button>
       </div>
 
-      <div id="order-success-box" class="panel-card hidden" style="max-width:600px;margin:0 auto;"></div>
-    </div>
-  </section>
+      <!-- Shipping Form -->
+      <form id="checkout-form">
+        <h3 style="margin-bottom: 1rem;">Shipping Details</h3>
 
-  <div id="toast" class="toast hidden">Added to bag</div>
+        <label for="cust-name">Full Name</label>
+        <input type="text" id="cust-name" required placeholder="Azlan Hashmi">
+
+        <label for="cust-phone">Phone Number</label>
+        <input type="tel" id="cust-phone" required placeholder="03XX-XXXXXXX">
+
+        <label for="cust-address">Street Address</label>
+        <input type="text" id="cust-address" required placeholder="House / Street / Area">
+
+        <label for="cust-city">City</label>
+        <input type="text" id="cust-city" required placeholder="Islamabad">
+
+        <label for="cust-payment">Payment Method</label>
+        <select id="cust-payment">
+          <option value="Cash on Delivery">Cash on Delivery</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+
+        <button type="submit" class="btn" style="width:100%;">Place Order</button>
+        <div id="order-result" style="margin-top:1rem;"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 DBL Tech. All rights reserved.</p>
+  </footer>
+
   <script src="app.js"></script>
+  <script>
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById('cart-items');
+
+      if (!cart.length) {
+        container.innerHTML = '<p style="color:#94a3b8;">Your cart is empty. <a href="shop.html" style="color:#38bdf8;">Browse products</a></p>';
+        document.getElementById('subtotal').textContent = 'PKR 0';
+        document.getElementById('shipping').textContent = 'PKR 0';
+        document.getElementById('total').textContent = 'PKR 0';
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; padding-bottom:0.6rem; border-bottom:1px solid #1f2937;">
+          <div>
+            <strong>${item.name}</strong><br>
+            <span style="color:#38bdf8; font-size:0.9rem;">PKR ${item.price.toLocaleString()}</span>
+          </div>
+          <button onclick="removeItem(${idx})" style="background:none; border:1px solid #ef4444; color:#ef4444; padding:0.25rem 0.6rem; border-radius:4px; cursor:pointer;">Remove</button>
+        </div>
+      `).join('');
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+      const shipping = subtotal >= 10000 ? 0 : 250;
+      const total = subtotal + shipping;
+
+      document.getElementById('subtotal').textContent = `PKR ${subtotal.toLocaleString()}`;
+      document.getElementById('shipping').textContent = shipping === 0 ? 'FREE' : `PKR ${shipping.toLocaleString()}`;
+      document.getElementById('total').textContent = `PKR ${total.toLocaleString()}`;
+    }
+
+    function removeItem(index) {
+      const cart = getCart();
+      cart.splice(index, 1);
+      localStorage.setItem('dbl_cart', JSON.stringify(cart));
+      updateCartCount();
+      renderCart();
+    }
+
+    function clearCart() {
+      localStorage.removeItem('dbl_cart');
+      updateCartCount();
+      renderCart();
+    }
+
+    document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cart = getCart();
+      const resultEl = document.getElementById('order-result');
+
+      if (!cart.length) {
+        resultEl.innerHTML = '<p style="color:#ef4444;">Please add at least one item to your cart first.</p>';
+        return;
+      }
+
+      const payload = {
+        customer: {
+          name: document.getElementById('cust-name').value.trim(),
+          phone: document.getElementById('cust-phone').value.trim(),
+          address: document.getElementById('cust-address').value.trim(),
+          city: document.getElementById('cust-city').value.trim(),
+          paymentMethod: document.getElementById('cust-payment').value
+        },
+        items: cart.map(i => ({ name: i.name, price: i.price, qty: 1 }))
+      };
+
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          resultEl.innerHTML = `<div style="padding:1rem; background:#064e3b; border:1px solid #10b981; border-radius:6px; color:#ecfdf5;">
+            <strong>Order Confirmed!</strong><br>
+            Order ID: <strong>${data.orderId}</strong><br>
+            Total: PKR ${data.total.toLocaleString()} (${data.paymentMethod})
+          </div>`;
+          clearCart();
+          e.target.reset();
+        } else {
+          resultEl.innerHTML = `<p style="color:#ef4444;">${data.error || 'Could not place order.'}</p>`;
+        }
+      } catch (err) {
+        resultEl.innerHTML = '<p style="color:#ef4444;">Server error. Make sure node server.js is running.</p>';
+      }
+    });
+
+    renderCart();
+  </script>
 </body>
 </html>

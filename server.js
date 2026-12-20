@@ -1,18 +1,23 @@
-const express = require("express");
-const path = require("path");
-
-const productsHandler = require("./api/products");
-const ordersHandler = require("./api/orders");
+const express = require('express');
+const path = require('path');
+const productsRoute = require('./api/products');
+const ordersRoute = require('./api/orders');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, 'public')));
 
-app.get("/api/products", (req, res) => productsHandler(req, res));
-app.post("/api/orders", (req, res) => ordersHandler(req, res));
+// API Routes
+app.use('/api/products', productsRoute);
+app.use('/api/orders', ordersRoute);
+
+// Fallback for home page
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 app.listen(PORT, () => {
-  console.log(`Leathered Express server running at http://localhost:${PORT}`);
+  console.log(`DBL Tech server running at http://localhost:${PORT}`);
 });

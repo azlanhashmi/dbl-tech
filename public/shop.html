@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBL Tech | Shop All Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo"><img src="logo.png" alt="DBL Tech Logo"></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html" class="active">Shop</a>
+      <a href="laptops.html">Laptops</a>
+      <a href="accessories.html">Accessories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="section-title">All Products</h1>
+
+    <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+      <button class="btn" onclick="filterProducts('all')">All</button>
+      <button class="btn" onclick="filterProducts('laptops')">Laptops</button>
+      <button class="btn" onclick="filterProducts('keyboards')">Keyboards</button>
+      <button class="btn" onclick="filterProducts('mice')">Mice</button>
+      <button class="btn" onclick="filterProducts('audio')">Audio</button>
+      <button class="btn" onclick="filterProducts('monitors')">Monitors</button>
+    </div>
+
+    <div class="grid" id="shop-products"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 DBL Tech. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let allProducts = [];
+
+    function renderProducts(list) {
+      const container = document.getElementById('shop-products');
+      if (!list.length) {
+        container.innerHTML = '<p style="color:#94a3b8;">No products found.</p>';
+        return;
+      }
+
+      container.innerHTML = list.map(function (p) {
+        const safeName = p.name.replace(/'/g, "\\'");
+        return '<div class="card">' +
+          '<a href="product.html?id=' + p.id + '" style="text-decoration:none; color:inherit;">' +
+            '<img src="' + p.image + '" alt="' + p.name + '">' +
+            '<h3>' + p.name + '</h3>' +
+          '</a>' +
+          '<p style="color:#94a3b8; font-size:0.9rem; margin-bottom:0.5rem;">' + p.description + '</p>' +
+          '<p class="price">PKR ' + p.price.toLocaleString() + '</p>' +
+          '<button class="btn" onclick="addToCart(\'' + safeName + '\', ' + p.price + ')">Add to Cart</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    function filterProducts(category) {
+      if (category === 'all') {
+        renderProducts(allProducts);
+      } else {
+        renderProducts(allProducts.filter(function (p) {
+          return p.category.toLowerCase() === category;
+        }));
+      }
+    }
+
+    fetch('/api/products')
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        allProducts = data;
+        renderProducts(allProducts);
+      })
+      .catch(function () {
+        document.getElementById('shop-products').innerHTML =
+          '<p style="color:#ef4444;">Could not load products. Make sure node server.js is running.</p>';
+      });
+  </script>
+</body>
+</html>

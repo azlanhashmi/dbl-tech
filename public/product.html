@@ -1,65 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product Details — LEATHERED</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBL Tech | Product Details</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">LEATHERED</a>
-      <nav class="nav-links">
-        <a href="collection.html?cat=All">Collection</a>
-        <a href="collection.html?cat=Bifold">Bifold</a>
-        <a href="collection.html?cat=Slim">Slim</a>
-        <a href="collection.html?cat=Cardholders">Cardholders</a>
-        <a href="collection.html?cat=Travel">Travel</a>
-        <a href="collection.html?cat=Keychains">Keychains</a>
-      </nav>
-      <button id="open-cart-btn" class="cart-btn">Bag (<span id="cart-count">0</span>)</button>
-    </div>
+  <header>
+    <a href="index.html" class="logo"><img src="logo.png" alt="DBL Tech Logo"></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="laptops.html">Laptops</a>
+      <a href="accessories.html">Accessories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
   </header>
 
-  <section class="section">
-    <div class="container" id="product-detail-container">
-      <p style="color:var(--muted);">Loading product details...</p>
-    </div>
-  </section>
+  <main>
+    <a href="shop.html" style="color:#38bdf8; text-decoration:none; display:inline-block; margin-bottom:1.5rem;">&larr; Back to Shop</a>
+    <div id="product-detail"></div>
 
-  <section class="section craft-section">
-    <div class="container">
-      <div class="section-header" data-reveal>
-        <div>
-          <span class="eyebrow">You May Also Like</span>
-          <h2>Related Pieces</h2>
-        </div>
-      </div>
-      <div id="related-grid" class="product-grid"></div>
-    </div>
-  </section>
+    <section style="margin-top: 3rem;">
+      <h2 class="section-title">Customer Reviews</h2>
+      <div class="grid" id="product-reviews"></div>
+    </section>
+  </main>
 
-  <aside id="cart-drawer" class="cart-drawer hidden">
-    <div class="cart-overlay" id="close-cart-overlay"></div>
-    <div class="cart-panel">
-      <div class="cart-header">
-        <h3>Your Bag</h3>
-        <button class="close-btn" id="close-cart-btn">&times;</button>
-      </div>
-      <div id="cart-items" class="cart-items"></div>
-      <div class="cart-footer">
-        <div class="cart-total-row"><span>Subtotal</span><strong id="cart-subtotal">PKR 0</strong></div>
-        <p class="shipping-note">Free shipping on orders over PKR 10,000</p>
-        <a href="checkout.html" class="btn btn-primary full-width">Proceed to Checkout</a>
-      </div>
-    </div>
-  </aside>
+  <footer>
+    <p>&copy; 2026 DBL Tech. All rights reserved.</p>
+  </footer>
 
-  <div id="toast" class="toast hidden">Added to bag</div>
   <script src="app.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id') || '1', 10);
+
+    const reviewsByProduct = {
+      1: [
+        { name: 'Usman Farooq', stars: '★★★★★', text: 'Battery easily lasts a full day of lectures and coding. The QHD+ screen is razor sharp.' },
+        { name: 'Sana Mir', stars: '★★★★★', text: 'Super lightweight in my backpack and stays cool even with multiple tabs and VS Code open.' },
+        { name: 'Bilal Ahmed', stars: '★★★★☆', text: 'Premium aluminum build and fast delivery to Lahore. Keyboard feels great to type on.' }
+      ],
+      2: [
+        { name: 'Zainab Malik', stars: '★★★★★', text: 'Exports 4K video timelines in DaVinci Resolve without any lag. Worth every rupee.' },
+        { name: 'Omar Qureshi', stars: '★★★★★', text: 'Handles heavy rendering and multitasking effortlessly. Cooling fans stay surprisingly quiet.' },
+        { name: 'Danish Javed', stars: '★★★★☆', text: 'A bit heavier than an ultrabook, as expected for a 16-inch workstation, but performance is top-tier.' }
+      ],
+      3: [
+        { name: 'Taha Siddiqui', stars: '★★★★★', text: 'The gasket mount and thocky sound out of the box are unreal. Easily my favorite keyboard.' },
+        { name: 'Maham Riaz', stars: '★★★★★', text: 'Seamless switch between Bluetooth and 2.4GHz wireless. Zero noticeable delay while gaming.' },
+        { name: 'Hassan Nawaz', stars: '★★★★☆', text: 'RGB looks clean and the hot-swap sockets make switching switches super easy.' }
+      ],
+      4: [
+        { name: 'Fariha Noor', stars: '★★★★★', text: 'Saves so much desk space and fits right next to my laptop sleeve when traveling.' },
+        { name: 'Kamil Butt', stars: '★★★★☆', text: 'PBT keycaps feel textured and durable. Great compact layout for daily typing.' },
+        { name: 'Rameez Akram', stars: '★★★★★', text: 'Battery life on wireless mode is impressive. Solid value for a 65% board.' }
+      ],
+      5: [
+        { name: 'Salman Shah', stars: '★★★★★', text: 'At 52g it feels almost weightless. Aim tracking in FPS games is noticeably smoother.' },
+        { name: 'Hira Aslam', stars: '★★★★★', text: 'Comfortable grip for long editing sessions and the sensor tracks perfectly on my desk mat.' },
+        { name: 'Adeel Chaudhry', stars: '★★★★☆', text: 'Crisp clicks and quick USB-C charging. Arrived well-packaged in Abbottabad.' }
+      ],
+      6: [
+        { name: 'Nimra Tariq', stars: '★★★★★', text: 'Noise cancellation blocks out traffic and café chatter cleanly. Bass is balanced, not muddy.' },
+        { name: 'Fahad Mehmood', stars: '★★★★★', text: '40-hour battery is no joke—I only charge these once every week and a half.' },
+        { name: 'Zoya Khalid', stars: '★★★★☆', text: 'Soft ear cushions make them comfortable for hours of calls and music.' }
+      ],
+      7: [
+        { name: 'Saad Mansoor', stars: '★★★★★', text: '34-inch ultrawide completely replaced my dual monitor setup. Colors look vibrant at 144Hz.' },
+        { name: 'Iqra Yousaf', stars: '★★★★★', text: 'Built-in USB-C hub keeps my desk completely clutter-free with just one cable to my laptop.' },
+        { name: 'Waqas Ali', stars: '★★★★☆', text: 'Curve feels natural for timelines and spreadsheets. Zero dead pixels on arrival.' }
+      ]
+    };
+
+    const productReviews = reviewsByProduct[id] || reviewsByProduct[1];
+    document.getElementById('product-reviews').innerHTML = productReviews.map(function (r) {
+      return '<div class="card">' +
+        '<p style="color:#facc15; margin-bottom:0.4rem;">' + r.stars + '</p>' +
+        '<strong>' + r.name + '</strong>' +
+        '<p style="color:#94a3b8; font-size:0.9rem; margin-top:0.4rem;">' + r.text + '</p>' +
+      '</div>';
+    }).join('');
+
+    function changeMainImage(src, thumb) {
+      document.getElementById('main-product-img').src = src;
+      document.querySelectorAll('.thumb-img').forEach(function (t) {
+        t.style.borderColor = '#1f2937';
+      });
+      thumb.style.borderColor = '#38bdf8';
+    }
+
+    fetch('/api/products/' + id)
+      .then(function (res) { return res.json(); })
+      .then(function (p) {
+        if (!p || p.error) {
+          document.getElementById('product-detail').innerHTML =
+            '<p style="color:#ef4444;">Product not found. Make sure node server.js is running.</p>';
+          return;
+        }
+
+        const gallery = [
+          p.image,
+          'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600',
+          'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600'
+        ];
+
+        const thumbsHtml = gallery.map(function (img, i) {
+          return '<img class="thumb-img" src="' + img + '" alt="View ' + (i + 1) + '" ' +
+            'onclick="changeMainImage(\'' + img + '\', this)" ' +
+            'style="width:75px; height:60px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid ' + (i === 0 ? '#38bdf8' : '#1f2937') + ';">';
+        }).join('');
+
+        document.getElementById('product-detail').innerHTML =
+          '<div class="card" style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem; align-items:start;">' +
+            '<div>' +
+              '<img id="main-product-img" src="' + gallery[0] + '" alt="' + p.name + '" style="height:340px; object-fit:cover; width:100%; border-radius:8px; margin-bottom:0.75rem;">' +
+              '<div style="display:flex; gap:0.75rem;">' + thumbsHtml + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<p style="color:#38bdf8; text-transform:uppercase; font-size:0.85rem; margin-bottom:0.4rem;">' + p.category + '</p>' +
+              '<h1 style="font-size:2rem; margin-bottom:0.5rem;">' + p.name + '</h1>' +
+              '<p style="color:#facc15; margin-bottom:0.75rem;">★★★★★ <span style="color:#94a3b8; font-size:0.9rem;">(' + (p.rating || 4.8) + ' / 5.0)</span></p>' +
+              '<p style="color:#cbd5e1; margin-bottom:1.25rem;">' + p.description + '</p>' +
+              '<p class="price" style="font-size:1.6rem; margin-bottom:1.5rem;">PKR ' + p.price.toLocaleString() + '</p>' +
+              '<div style="display:flex; gap:0.75rem; flex-wrap:wrap;">' +
+                '<button class="btn btn-cart" style="flex:1;" onclick="addToCart(\'' + p.name.replace(/'/g, "\\'") + '\', ' + p.price + ')">Add to Cart</button>' +
+                '<button class="btn btn-buy" style="flex:1;" onclick="buyNow(\'' + p.name.replace(/'/g, "\\'") + '\', ' + p.price + ')">Buy Now</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      })
+      .catch(function () {
+        document.getElementById('product-detail').innerHTML =
+          '<p style="color:#ef4444;">Could not connect to server. Make sure node server.js is running.</p>';
+      });
+  </script>
 </body>
 </html>

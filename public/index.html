@@ -1,179 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LEATHERED — Luxury Leather Wallets & Keychains</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBL Tech | Next-Gen Hardware &amp; Accessories</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="top-bar">Complimentary Nationwide Delivery Over PKR 10,000 &bull; Handcrafted Full-Grain Leather</div>
-
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">LEATHERED</a>
-      <nav class="nav-links">
-        <a href="collection.html?cat=All">Collection</a>
-        <a href="collection.html?cat=Bifold">Bifold</a>
-        <a href="collection.html?cat=Slim">Slim</a>
-        <a href="collection.html?cat=Cardholders">Cardholders</a>
-        <a href="collection.html?cat=Travel">Travel</a>
-        <a href="collection.html?cat=Keychains">Keychains</a>
-      </nav>
-      <button id="open-cart-btn" class="cart-btn">Bag (<span id="cart-count">0</span>)</button>
-    </div>
+  <header>
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="DBL Tech Logo">
+    </a>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="laptops.html">Laptops</a>
+      <a href="accessories.html">Accessories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
   </header>
 
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-text" data-reveal>
-        <span class="eyebrow">Full-Grain Artisan Goods</span>
-        <h1>Crafted to Age With Character.</h1>
-        <p>
-          Explore small-batch leather wallets, cardholders, travel folios, and solid-brass keychains built for enduring everyday luxury.
-        </p>
-        <div class="hero-actions">
-          <a href="collection.html?cat=All" class="btn btn-primary">Explore Collection</a>
-          <a href="collection.html?cat=Keychains" class="btn btn-outline">Explore Keychains</a>
+  <section class="slider">
+    <div class="slide active">
+      <h1>Upgrade Your Setup with DBL Tech</h1>
+      <p>Performance laptops, mechanical keyboards, and studio audio engineered for speed.</p>
+      <a href="shop.html" class="btn">Explore Catalog</a>
+    </div>
+    <div class="slide">
+      <h1>Precision Mechanical Gear</h1>
+      <p>Hot-swappable keyboards and ultra-lightweight wireless mice built for daily performance.</p>
+      <a href="accessories.html" class="btn">Shop Accessories</a>
+    </div>
+    <div class="slide">
+      <h1>Power Meets Portability</h1>
+      <p>Explore our latest ultrabooks and workstation monitors priced in PKR.</p>
+      <a href="laptops.html" class="btn">View Laptops</a>
+    </div>
+    <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+  </section>
+
+  <main>
+    <section>
+      <h2 class="section-title">Featured Tech</h2>
+      <div class="grid" id="featured-products">
+        <div class="card">
+          <a href="product.html?id=1" style="text-decoration:none; color:inherit;">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600" alt="DBL Ultrabook Pro 14">
+            <h3>DBL Ultrabook Pro 14</h3>
+          </a>
+          <p class="price">PKR 245,000</p>
+          <button class="btn" onclick="addToCart('DBL Ultrabook Pro 14', 245000)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <a href="product.html?id=3" style="text-decoration:none; color:inherit;">
+            <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600" alt="DBL Apex 75 Keyboard">
+            <h3>DBL Apex 75 Keyboard</h3>
+          </a>
+          <p class="price">PKR 18,500</p>
+          <button class="btn" onclick="addToCart('DBL Apex 75 Keyboard', 18500)">Add to Cart</button>
+        </div>
+
+        <div class="card">
+          <a href="product.html?id=6" style="text-decoration:none; color:inherit;">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="DBL Sonic ANC Headset">
+            <h3>DBL Sonic ANC Headset</h3>
+          </a>
+          <p class="price">PKR 14,900</p>
+          <button class="btn" onclick="addToCart('DBL Sonic ANC Headset', 14900)">Add to Cart</button>
         </div>
       </div>
-      <div class="hero-image-wrap">
-        <img src="https://cdn.shopify.com/s/files/1/0267/9164/1277/files/coll-wallets.png?v=1782029619&width=500" alt="Handcrafted brown leather wallet" class="hero-img" />
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Category Pages Showcase -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header" data-reveal>
-        <div>
-          <span class="eyebrow">Browse by Category</span>
-          <h2>Five Signature Collections</h2>
-        </div>
-        <a href="collection.html?cat=All" class="btn btn-outline">View Collection</a>
-      </div>
-
-      <div class="cat-grid">
-        <a href="collection.html?cat=Bifold" class="cat-card" data-reveal>
-          <img src="https://kingsroyalarmy.com/wp-content/uploads/2026/06/IMG_2162-1-scaled.webp" alt="Bifold Wallets" />
-          <div class="cat-card-content"><h3>Bifold Wallets</h3><span>Explore &rarr;</span></div>
-        </a>
-        <a href="collection.html?cat=Slim" class="cat-card" data-reveal>
-          <img src="https://nineleather.co/cdn/shop/files/brown-full-grain-compact-card-wallet.jpg?v=1762910452&width=1946" alt="Slim Wallets" />
-          <div class="cat-card-content"><h3>Slim Carry</h3><span>Explore &rarr;</span></div>
-        </a>
-        <a href="collection.html?cat=Cardholders" class="cat-card" data-reveal>
-          <img src="https://www.popovleather.com/cdn/shop/files/leather-5-card-wallet-popov-leather-1174379443.jpg?v=1750466630&width=1600" alt="Cardholders" />
-          <div class="cat-card-content"><h3>Cardholders</h3><span>Explore &rarr;</span></div>
-        </a>
-        <a href="collection.html?cat=Travel" class="cat-card" data-reveal>
-          <img src="https://slnt.com/cdn/shop/files/Black-Passport-RFID-blocking-Wallet_1200x.png?v=1766091936" alt="Travel Folios" />
-          <div class="cat-card-content"><h3>Travel Folios</h3><span>Explore &rarr;</span></div>
-        </a>
-        <a href="collection.html?cat=Keychains" class="cat-card" data-reveal>
-          <img src="https://mcachicagostore.org/cdn/shop/files/OrbitkeyKeyOrganiser-MatteLeather-Forest-1.webp?v=1777489864&width=1024" alt="Leather Keychains" />
-          <div class="cat-card-content"><h3>Keychains</h3><span>Explore &rarr;</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Bestsellers -->
-  <section class="section craft-section">
-    <div class="container">
-      <div class="section-header" data-reveal>
-        <div>
-          <span class="eyebrow">Curated Highlights</span>
-          <h2>Most-Wanted Pieces</h2>
-        </div>
-        <a href="collection.html?cat=All" class="btn btn-primary">Shop Collection</a>
-      </div>
-      <div id="featured-grid" class="product-grid"></div>
-    </div>
-  </section>
-
-  <!-- 6 Star-Rated Reviews -->
-  <section id="reviews" class="section">
-    <div class="container">
-      <div class="section-header center" data-reveal>
-        <span class="eyebrow">4.9 / 5.0 Average Rating</span>
-        <h2>Carried Across Pakistan</h2>
-      </div>
-      <div class="reviews-grid">
-        <blockquote class="review-card" data-reveal>
-          <div class="review-top"><span class="stars">★★★★★</span><span class="verified-tag">Verified Buyer</span></div>
-          <p>"The Heritage Chestnut Bifold smells incredible right out of the box. Easily the finest wallet I've owned."</p>
-          <footer>— Hamza R., Islamabad</footer>
-        </blockquote>
-        <blockquote class="review-card" data-reveal>
-          <div class="review-top"><span class="stars">★★★★★</span><span class="verified-tag">Verified Buyer</span></div>
-          <p>"Executive Slim Carry disappears in my front pocket yet holds 5 cards and cash effortlessly. Worth every rupee."</p>
-          <footer>— Zainab K., Lahore</footer>
-        </blockquote>
-        <blockquote class="review-card" data-reveal>
-          <div class="review-top"><span class="stars">★★★★★</span><span class="verified-tag">Verified Buyer</span></div>
-          <p>"Ordered the Nomad Passport Organizer for a trip—arrived in 2 days in gorgeous luxury packaging."</p>
-          <footer>— Bilal M., Karachi</footer>
-        </blockquote>
-        <blockquote class="review-card" data-reveal>
-          <div class="review-top"><span class="stars">★★★★★</span><span class="verified-tag">Verified Buyer</span></div>
-          <p>"The AirTag Saddle Keychain and brass hardware feel super heavy-duty. Already bought a second one as a gift."</p>
-          <footer>— Usman T., Peshawar</footer>
-        </blockquote>
-        <blockquote class="review-card" data-reveal>
-          <div class="review-top"><span class="stars">★★★★☆</span><span class="verified-tag">Verified Buyer</span></div>
-          <p>"Ocult Matte Key Organizer completely stopped my keys from scratching my phone. Super sleek design."</p>
-          <footer>— Ayesha S., Rawalpindi</footer>
-        </blockquote>
-        <blockquote class="review-card" data-reveal>
-          <div class="review-top"><span class="stars">★★★★★</span><span class="verified-tag">Verified Buyer</span></div>
-          <p>"Apex Thumb-Slide Cardholder has developed a gorgeous caramel patina after just 3 weeks of daily carry."</p>
-          <footer>— Saad A., Multan</footer>
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <h3 class="brand">LEATHERED</h3>
-        <p class="footer-desc">Small-batch luxury leather wallets & keychains. Handcrafted with pride.</p>
-      </div>
-      <div>
-        <h4>Join the Private List</h4>
-        <p class="footer-desc">Get early access to limited-edition hides and seasonal releases.</p>
-        <form id="newsletter-form" class="newsletter-form">
-          <input type="email" id="newsletter-email" placeholder="Enter your email" required />
-          <button type="submit" class="btn btn-primary">Subscribe</button>
-        </form>
-        <p id="newsletter-msg" class="newsletter-msg"></p>
-      </div>
-    </div>
-    <div class="container footer-bottom"><p>&copy; 2026 Leathered. All rights reserved.</p></div>
+  <footer>
+    <p>&copy; 2026 DBL Tech. All rights reserved. | Designed &amp; Developed for Activity 2</p>
   </footer>
 
-  <aside id="cart-drawer" class="cart-drawer hidden">
-    <div class="cart-overlay" id="close-cart-overlay"></div>
-    <div class="cart-panel">
-      <div class="cart-header">
-        <h3>Your Bag</h3>
-        <button class="close-btn" id="close-cart-btn">&times;</button>
-      </div>
-      <div id="cart-items" class="cart-items"></div>
-      <div class="cart-footer">
-        <div class="cart-total-row"><span>Subtotal</span><strong id="cart-subtotal">PKR 0</strong></div>
-        <p class="shipping-note">Free shipping on orders over PKR 10,000</p>
-        <a href="checkout.html" class="btn btn-primary full-width">Proceed to Checkout</a>
-      </div>
-    </div>
-  </aside>
-
-  <div id="toast" class="toast hidden">Added to bag</div>
   <script src="app.js"></script>
 </body>
 </html>
