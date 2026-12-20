@@ -1,52 +1,57 @@
-module.exports = (req, res) => {
-  res.setHeader("Content-Type", "application/json");
-
-  if (req.method !== "POST") {
-    res.statusCode = 405;
-    return res.end(JSON.stringify({ error: "Method not allowed" }));
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { customer, items } = req.body || {};
+  try {
+    const { customer, items, total } = req.body;
 
-  if (
-    !customer ||
-    !customer.name ||
-    !customer.phone ||
-    !customer.address ||
-    !customer.city ||
-    !Array.isArray(items) ||
-    items.length === 0
-  ) {
-    res.statusCode = 400;
-    return res.end(
-      JSON.stringify({ error: "Please complete all shipping fields and add at least one item." })
-    );
-  }
+    if (!customer || !customer.name || !customer.email || !customer.phone || !customer.address || !customer.city) {
+      return res.status(400).json({ error: 'Please fill in all required shipping details, including email.' });
+    }
 
-  const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const shipping = subtotal >= 10000 ? 0 : 250;
-  const total = subtotal + shipping;
-  const orderId = "DBL-" + Math.floor(100000 + Math.random() * 900000);
+    const orderId = 'DBL-' + Math.floor(100000 + Math.random() * 900000);
+    const itemsList = (items || [])
+      .map((item) => `${item.name} x${item.qty || 1} (PKR ${Number(item.price).toLocaleString()})`)
+      .join('\n');
 
-  // Logs the full order to your Vercel Dashboard -> Logs tab
-  console.log("NEW ORDER RECEIVED:", JSON.stringify({
-    orderId,
-    customer,
-    items,
-    total
-  }));
+    console.log('NEW ORDER RECEIVED:', JSON.stringify({ orderId, customer, items, total }));
 
-  res.statusCode = 201;
-  res.end(
-    JSON.stringify({
+    const accessKey = process.env.WEB3FORMS_KEY || '7e74d282-7d55-406a-b584-8de6fae6e7e7';
+
+    const emailResponse = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject: `New DBL Tech Order: ${orderId}`,
+        from_name: 'DBL Tech Store',
+        'Order ID': orderId,
+        'Customer Name': customer.name,
+        'Customer Email': customer.email,
+        Phone: customer.phone,
+        Address: `${customer.address}, ${customer.city}`,
+        'Payment Method': customer.paymentMethod || 'Cash on Delivery',
+        Items: itemsList || 'N/A',
+        Total: `PKR ${Number(total).toLocaleString()}`,
+      }),
+    });
+
+    const emailResult = await emailResponse.json();
+    if (!emailResponse.ok || !emailResult.success) {
+      console.error('Web3Forms error:', emailResult);
+    }
+
+    return res.status(200).json({
       success: true,
       orderId,
-      customerName: customer.name,
-      city: customer.city,
-      paymentMethod: customer.paymentMethod || "Cash on Delivery",
-      subtotal,
-      shipping,
-      total
-    })
-  );
-};
+      message: 'Order confirmed and logged.',
+    });
+  } catch (err) {
+    console.error('Order API error:', err);
+    return res.status(500).json({ error: 'Server error while placing order.' });
+  }
+}

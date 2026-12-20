@@ -3,7 +3,7 @@ const slides = document.querySelectorAll('.slide');
 
 function showSlide(index) {
   if (!slides.length) return;
-  slides.forEach((s) => s.classList.remove('active'));
+  slides[currentSlide].classList.remove('active');
   currentSlide = (index + slides.length) % slides.length;
   slides[currentSlide].classList.add('active');
 }
@@ -12,9 +12,16 @@ function changeSlide(step) {
   showSlide(currentSlide + step);
 }
 
-// Auto-advance slider every 5 seconds
 if (slides.length) {
-  setInterval(() => changeSlide(1), 5000);
+  setInterval(function () {
+    changeSlide(1);
+  }, 5000);
+}
+
+// Mobile Hamburger Menu (F-06)
+function toggleMenu() {
+  const nav = document.querySelector('header nav');
+  if (nav) nav.classList.toggle('open');
 }
 
 // Shopping Cart (saved in browser localStorage)
@@ -29,17 +36,37 @@ function updateCartCount() {
 
 function addToCart(name, price) {
   const cart = getCart();
-  cart.push({ name, price });
+  cart.push({ name: name, price: price });
   localStorage.setItem('dbl_cart', JSON.stringify(cart));
   updateCartCount();
-  alert(`${name} added to your DBL Tech cart.`);
+  alert(name + ' added to your DBL Tech cart.');
 }
 
-updateCartCount();
 function buyNow(name, price) {
   const cart = getCart();
-  cart.push({ name, price });
+  cart.push({ name: name, price: price });
   localStorage.setItem('dbl_cart', JSON.stringify(cart));
   updateCartCount();
-  window.location.href = 'checkout.html';
+  document.body.classList.add('page-leaving');
+  setTimeout(function () {
+    window.location.href = 'checkout.html';
+  }, 220);
 }
+
+// Smooth page transition when clicking internal links
+document.addEventListener('click', function (e) {
+  const link = e.target.closest('a');
+  if (!link) return;
+
+  const href = link.getAttribute('href');
+  if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:')) return;
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+  e.preventDefault();
+  document.body.classList.add('page-leaving');
+  setTimeout(function () {
+    window.location.href = href;
+  }, 220);
+});
+
+updateCartCount();
