@@ -9,7 +9,8 @@
 <body>
   <header>
     <a href="index.html" class="logo"><img src="logo.png" alt="DBL Tech Logo"></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">&#9776;</button><nav>
+    <button class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">&#9776;</button>
+    <nav id="main-nav">
       <a href="index.html">Home</a>
       <a href="shop.html">Shop</a>
       <a href="laptops.html">Laptops</a>
@@ -21,12 +22,33 @@
   </header>
 
   <main>
-    <a href="shop.html" style="color:#38bdf8; text-decoration:none; display:inline-block; margin-bottom:1.5rem;">&larr; Back to Shop</a>
-    <div id="product-detail"></div>
+    <p style="margin-bottom:1.25rem;">
+      <a href="shop.html" style="color:#38bdf8; text-decoration:none;">&larr; Back to Shop</a>
+    </p>
 
-    <section style="margin-top: 3rem;">
+    <div id="product-container" class="checkout-card" style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start;">
+      <div>
+        <img id="main-product-img" src="" alt="Product Image" style="width:100%; height:340px; object-fit:cover; border-radius:10px; border:1px solid #1f2937;">
+        <div id="thumbnails" style="display:flex; gap:0.75rem; margin-top:0.85rem; flex-wrap:wrap;"></div>
+      </div>
+
+      <div>
+        <p id="product-category" style="color:#38bdf8; font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:0.4rem;"></p>
+        <h1 id="product-name" style="font-size:2rem; color:#f8fafc; margin-bottom:0.5rem;">Loading...</h1>
+        <p id="product-rating" style="color:#facc15; margin-bottom:1rem; font-size:0.95rem;"></p>
+        <p id="product-desc" style="color:#cbd5e1; margin-bottom:1.5rem;"></p>
+        <p id="product-price" class="price" style="font-size:1.75rem; margin-bottom:1.5rem;"></p>
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <button id="add-to-cart-btn" class="btn btn-cart" style="flex:1; min-width:140px;">Add to Cart</button>
+          <button id="buy-now-btn" class="btn btn-buy" style="flex:1; min-width:140px;">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <section style="margin-top:3rem;">
       <h2 class="section-title">Customer Reviews</h2>
-      <div class="grid" id="product-reviews"></div>
+      <div class="grid" id="reviews-container"></div>
     </section>
   </main>
 
@@ -36,107 +58,81 @@
 
   <script src="app.js"></script>
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const id = parseInt(params.get('id') || '1', 10);
+    function changeMainImage(src, thumbEl) {
+      const mainImg = document.getElementById('main-product-img');
+      mainImg.style.opacity = '0.3';
+      setTimeout(function () {
+        mainImg.src = src;
+        mainImg.style.opacity = '1';
+      }, 120);
 
-    const reviewsByProduct = {
-      1: [
-        { name: 'Usman Farooq', stars: '★★★★★', text: 'Battery easily lasts a full day of lectures and coding. The QHD+ screen is razor sharp.' },
-        { name: 'Sana Mir', stars: '★★★★★', text: 'Super lightweight in my backpack and stays cool even with multiple tabs and VS Code open.' },
-        { name: 'Bilal Ahmed', stars: '★★★★☆', text: 'Premium aluminum build and fast delivery to Lahore. Keyboard feels great to type on.' }
-      ],
-      2: [
-        { name: 'Zainab Malik', stars: '★★★★★', text: 'Exports 4K video timelines in DaVinci Resolve without any lag. Worth every rupee.' },
-        { name: 'Omar Qureshi', stars: '★★★★★', text: 'Handles heavy rendering and multitasking effortlessly. Cooling fans stay surprisingly quiet.' },
-        { name: 'Danish Javed', stars: '★★★★☆', text: 'A bit heavier than an ultrabook, as expected for a 16-inch workstation, but performance is top-tier.' }
-      ],
-      3: [
-        { name: 'Taha Siddiqui', stars: '★★★★★', text: 'The gasket mount and thocky sound out of the box are unreal. Easily my favorite keyboard.' },
-        { name: 'Maham Riaz', stars: '★★★★★', text: 'Seamless switch between Bluetooth and 2.4GHz wireless. Zero noticeable delay while gaming.' },
-        { name: 'Hassan Nawaz', stars: '★★★★☆', text: 'RGB looks clean and the hot-swap sockets make switching switches super easy.' }
-      ],
-      4: [
-        { name: 'Fariha Noor', stars: '★★★★★', text: 'Saves so much desk space and fits right next to my laptop sleeve when traveling.' },
-        { name: 'Kamil Butt', stars: '★★★★☆', text: 'PBT keycaps feel textured and durable. Great compact layout for daily typing.' },
-        { name: 'Rameez Akram', stars: '★★★★★', text: 'Battery life on wireless mode is impressive. Solid value for a 65% board.' }
-      ],
-      5: [
-        { name: 'Salman Shah', stars: '★★★★★', text: 'At 52g it feels almost weightless. Aim tracking in FPS games is noticeably smoother.' },
-        { name: 'Hira Aslam', stars: '★★★★★', text: 'Comfortable grip for long editing sessions and the sensor tracks perfectly on my desk mat.' },
-        { name: 'Adeel Chaudhry', stars: '★★★★☆', text: 'Crisp clicks and quick USB-C charging. Arrived well-packaged in Abbottabad.' }
-      ],
-      6: [
-        { name: 'Nimra Tariq', stars: '★★★★★', text: 'Noise cancellation blocks out traffic and café chatter cleanly. Bass is balanced, not muddy.' },
-        { name: 'Fahad Mehmood', stars: '★★★★★', text: '40-hour battery is no joke—I only charge these once every week and a half.' },
-        { name: 'Zoya Khalid', stars: '★★★★☆', text: 'Soft ear cushions make them comfortable for hours of calls and music.' }
-      ],
-      7: [
-        { name: 'Saad Mansoor', stars: '★★★★★', text: '34-inch ultrawide completely replaced my dual monitor setup. Colors look vibrant at 144Hz.' },
-        { name: 'Iqra Yousaf', stars: '★★★★★', text: 'Built-in USB-C hub keeps my desk completely clutter-free with just one cable to my laptop.' },
-        { name: 'Waqas Ali', stars: '★★★★☆', text: 'Curve feels natural for timelines and spreadsheets. Zero dead pixels on arrival.' }
-      ]
-    };
-
-    const productReviews = reviewsByProduct[id] || reviewsByProduct[1];
-    document.getElementById('product-reviews').innerHTML = productReviews.map(function (r) {
-      return '<div class="card">' +
-        '<p style="color:#facc15; margin-bottom:0.4rem;">' + r.stars + '</p>' +
-        '<strong>' + r.name + '</strong>' +
-        '<p style="color:#94a3b8; font-size:0.9rem; margin-top:0.4rem;">' + r.text + '</p>' +
-      '</div>';
-    }).join('');
-
-    function changeMainImage(src, thumb) {
-      document.getElementById('main-product-img').src = src;
-      document.querySelectorAll('.thumb-img').forEach(function (t) {
-        t.style.borderColor = '#1f2937';
+      document.querySelectorAll('.thumb-img').forEach(function (el) {
+        el.style.borderColor = 'transparent';
+        el.style.opacity = '0.8';
       });
-      thumb.style.borderColor = '#38bdf8';
+      if (thumbEl) {
+        thumbEl.style.borderColor = '#38bdf8';
+        thumbEl.style.opacity = '1';
+      }
     }
 
-    fetch('/api/products/' + id)
-      .then(function (res) { return res.json(); })
-      .then(function (p) {
-        if (!p || p.error) {
-          document.getElementById('product-detail').innerHTML =
-            '<p style="color:#ef4444;">Product not found. Make sure node server.js is running.</p>';
-          return;
-        }
+    const params = new URLSearchParams(window.location.search);
+    const productId = parseInt(params.get('id'), 10);
 
-        const gallery = [
-          p.image,
-          'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600',
-          'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600'
-        ];
+    fetch('/api/products')
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (products) {
+        const product = products.find(function (p) { return p.id === productId; }) || products[0];
+        if (!product) return;
 
-        const thumbsHtml = gallery.map(function (img, i) {
-          return '<img class="thumb-img" src="' + img + '" alt="View ' + (i + 1) + '" ' +
-            'onclick="changeMainImage(\'' + img + '\', this)" ' +
-            'style="width:75px; height:60px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid ' + (i === 0 ? '#38bdf8' : '#1f2937') + ';">';
+        document.title = 'DBL Tech | ' + product.name;
+        document.getElementById('product-category').textContent = product.category;
+        document.getElementById('product-name').textContent = product.name;
+        document.getElementById('product-rating').textContent = '★★★★★ (' + (product.rating || 4.8).toFixed(1) + ' / 5.0)';
+        document.getElementById('product-desc').textContent = product.description;
+        document.getElementById('product-price').textContent = 'PKR ' + product.price.toLocaleString();
+
+        const gallery = (product.images && product.images.length)
+          ? product.images
+          : [product.image];
+
+        const mainImg = document.getElementById('main-product-img');
+        mainImg.src = gallery[0];
+        mainImg.alt = product.name;
+
+        document.getElementById('thumbnails').innerHTML = gallery.map(function (imgUrl, i) {
+          return '<img src="' + imgUrl + '" alt="' + product.name + ' view ' + (i + 1) + '" class="thumb-img" ' +
+            'style="width:78px; height:58px; object-fit:cover; border-radius:6px; cursor:pointer; ' +
+            'border:2px solid ' + (i === 0 ? '#38bdf8' : 'transparent') + '; opacity:' + (i === 0 ? '1' : '0.8') + ';" ' +
+            'onclick="changeMainImage(\'' + imgUrl + '\', this)">';
         }).join('');
 
-        document.getElementById('product-detail').innerHTML =
-          '<div class="card" style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem; align-items:start;">' +
-            '<div>' +
-              '<img id="main-product-img" src="' + gallery[0] + '" alt="' + p.name + '" style="height:340px; object-fit:cover; width:100%; border-radius:8px; margin-bottom:0.75rem;">' +
-              '<div style="display:flex; gap:0.75rem;">' + thumbsHtml + '</div>' +
-            '</div>' +
-            '<div>' +
-              '<p style="color:#38bdf8; text-transform:uppercase; font-size:0.85rem; margin-bottom:0.4rem;">' + p.category + '</p>' +
-              '<h1 style="font-size:2rem; margin-bottom:0.5rem;">' + p.name + '</h1>' +
-              '<p style="color:#facc15; margin-bottom:0.75rem;">★★★★★ <span style="color:#94a3b8; font-size:0.9rem;">(' + (p.rating || 4.8) + ' / 5.0)</span></p>' +
-              '<p style="color:#cbd5e1; margin-bottom:1.25rem;">' + p.description + '</p>' +
-              '<p class="price" style="font-size:1.6rem; margin-bottom:1.5rem;">PKR ' + p.price.toLocaleString() + '</p>' +
-              '<div style="display:flex; gap:0.75rem; flex-wrap:wrap;">' +
-                '<button class="btn btn-cart" style="flex:1;" onclick="addToCart(\'' + p.name.replace(/'/g, "\\'") + '\', ' + p.price + ')">Add to Cart</button>' +
-                '<button class="btn btn-buy" style="flex:1;" onclick="buyNow(\'' + p.name.replace(/'/g, "\\'") + '\', ' + p.price + ')">Buy Now</button>' +
-              '</div>' +
-            '</div>' +
+        document.getElementById('add-to-cart-btn').onclick = function () {
+          addToCart(product.name, product.price);
+        };
+        document.getElementById('buy-now-btn').onclick = function () {
+          buyNow(product.name, product.price);
+        };
+
+        const sampleReviews = [
+          { name: 'Hamza R.', stars: '★★★★★', text: 'Build quality is solid and delivery in Islamabad was fast.' },
+          { name: 'Ayesha K.', stars: '★★★★★', text: 'Exactly as described. Works great for my daily setup.' },
+          { name: 'Bilal S.', stars: '★★★★☆', text: 'Great value for the price. Packaging was super clean.' }
+        ];
+
+        document.getElementById('reviews-container').innerHTML = sampleReviews.map(function (r) {
+          return '<div class="card">' +
+            '<p style="color:#facc15; margin-bottom:0.4rem;">' + r.stars + '</p>' +
+            '<p style="color:#cbd5e1; margin-bottom:0.75rem;">"' + r.text + '"</p>' +
+            '<strong style="color:#38bdf8; font-size:0.9rem;">— ' + r.name + '</strong>' +
           '</div>';
+        }).join('');
       })
       .catch(function () {
-        document.getElementById('product-detail').innerHTML =
-          '<p style="color:#ef4444;">Could not connect to server. Make sure node server.js is running.</p>';
+        document.getElementById('product-name').textContent = 'Could not load product';
       });
   </script>
 </body>
