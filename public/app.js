@@ -69,4 +69,10 @@ document.addEventListener('click', function (e) {
   }, 220);
 });
 
+// Fix blank screen when pressing the browser Back button
+window.addEventListener('pageshow', function () {
+  document.body.classList.remove('page-leaving');
+  updateCartCount();
+});
+
 updateCartCount();
